@@ -56,7 +56,7 @@ const B=[
 {n:"Burnley",t:"P&B Nails Spa",a:"117 St James's Street, Burnley BB11 1PP",phone:"",wa:"",instagram:"https://www.instagram.com/pbnailsspa.burnley?knvt=c3c0emFwOXg3anRu",facebook:"",tiktok:""}];
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 const img=s=>'<div class="sk"><img loading="lazy" src="'+s+'" alt="P&B Nails"></div>';
-$("#row").innerHTML=PHOTOS.map(img).join("");
+$("#row").innerHTML=[...PHOTOS].sort((a,b)=>/\/(90|89)\./.test(a)-/\/(90|89)\./.test(b)).map(img).join("");
 $("#rooms").innerHTML=[1,2,3,4].map(i=>img("assets/salon"+i+".jpg")).join("");
 all(".sk img").forEach(i=>{const d=()=>i.parentNode.classList.add("ok");i.complete?d():i.onload=i.onerror=d});
 all("[data-d]").forEach(b=>b.onclick=()=>$("#row").scrollBy({left:b.dataset.d*340,behavior:"smooth"}));
